@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="parent_menu"  name="Payroll"/>
+    <menuitem id="menu_id" name="Payroll" parent="parent_menu"/>
+    <menuitem id="menu_id_2" name="Dashboard" parent="parent_menu"/>
+    <menuitem id="menu_id_4" name="Employees" parent="parent_menu"/>
+    <menuitem id="menu_id_5" name="Time Offs" parent="parent_menu" action="hr_holidays.action_hr_available_holidays_report"/>
+    <menuitem id="menu_id_6" name="Payslip" parent="parent_menu"/>
+    <menuitem id="menu_id_7" name="Reporting" parent="parent_menu"/>
+    <menuitem id="menu_id_8" name="Configuration" parent="parent_menu"/>
+
+    <menuitem id="menu_id_4_1" name="Employees" parent="menu_id_4" action="hr.open_view_employee_list_my"/>
+    <menuitem id="menu_id_4_2" name="Employees Record" parent="menu_id_4"/>
+
+    <menuitem id="menu_id_6_1" name="Payslip" parent="menu_id_6" action="record_action_payroll"/>
+    <menuitem id="menu_id_8_1" name="Rules" parent="menu_id_8" action="record_action_salary_rule"/>
+    <menuitem id="menu_id_8_2" name="Structure" parent="menu_id_8" action="record_action_salary_structure"/>
+</odoo>

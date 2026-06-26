@@ -1,0 +1,7 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_payslip,access_hr_payslip,model_hr_payslip,base.group_user,1,1,1,1
+access_salary_rule,access_salary_rule,model_salary_rule,base.group_user,1,1,1,1
+access_salary_computation,access_salary_computation,model_salary_computation,base.group_user,1,1,1,1
+access_salary_computation_time,access_salary_computation_time,model_salary_computation_time,base.group_user,1,1,1,1
+
+

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="record_action_salary_rule" model="ir.actions.act_window">
+        <field name="name">Salary Rule</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">salary.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="salary_rule_list" model="ir.ui.view">
+        <field name="name">salary.rule.application.list</field>
+        <field name="model">salary.rule</field>
+        <field name="arch" type="xml">
+                <list>
+                    <field name="name" />
+                    <field name="computation_amount"/>
+                </list>
+        </field>
+    </record>
+    <record id="salary_rule_form" model="ir.ui.view">
+        <field name="name">salary.rule.application.form</field>
+        <field name="model">salary.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="category"/>
+                        <field name="amount_type"/>
+                        <field name="computation_amount"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="record_action_payroll" model="ir.actions.act_window">
+        <field name="name">Payroll</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">hr.payslip</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="hr_payslip_list" model="ir.ui.view">
+    <field name="name">hr.payslip.application.list</field>
+    <field name="model">hr.payslip</field>
+    <field name="arch" type="xml">
+            <list>
+                <field name="emp_id" />
+                <field name="period_start"/>
+            </list>
+    </field>
+    </record>
+    <record id="hr_payslip_form" model="ir.ui.view">
+    <field name="name">hr.payslip.application.form</field>
+    <field name="model">hr.payslip</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <h1>
+                        <field name="emp_id"/>
+                    </h1>
+<!--                    <div>-->
+<!--                        <group>-->
+<!--                            <field name="period_start" widget="daterange" string="Period" class="oe_inline" options="{'related_end_date': 'period_end'}"/>-->
+<!--                        </group>-->
+<!--                        <field name="period_end" widget="daterange" string="-" class="oe_inline" options="{'related_start_date': 'period_start'}"/>-->
+<!--                    </div>-->
+                     <div class="o_row" name="contract_dates">
+                        <field name="period_start" string="Start Date" placeholder="Period" class="o_hr_narrow_field me-3"/>
+                        <span invisible="not period_start">to</span>
+                        <field name="period_end" string="End Date" placeholder="End Date" class="o_hr_narrow_field ms-3" invisible="not period_start"/>
+                        <widget name="button_new_contract"/>
+                    </div>
+                    <notebook>
+    <!--                    <page string="Worked days">-->
+    <!--                        <field name="worked_days_ids"/>-->
+    <!--                    </page>-->
+                        <page string="Worked Time">
+                            <field name="salary_computation_time_ids">
+                                <list >
+                                    <field name="type"/>
+                                    <field name="worked_hours"/>
+                                    <field name="total_salary"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Salary Computation">
+                            <field name="salary_computation_ids">
+                                <list >
+                                    <field name="rules_id"/>
+                                    <field name="category"/>
+                                    <field name="type"/>
+                                    <field name="rate"/>
+                                    <field name="amount"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
